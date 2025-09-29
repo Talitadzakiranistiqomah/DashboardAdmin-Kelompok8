@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda Admin - Jurnal Keuangan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Jurnal Keuangan</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="menu-item active"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="data_transaksi.html" class="menu-item"><i class="fas fa-wallet"></i> Data Transaksi</a></li>
+                <li><a href="data_anggaran.html" class="menu-item"><i class="fas fa-piggy-bank"></i> Data Anggaran</a></li>
+                <li><a href="laporan_bulanan.html" class="menu-item"><i class="fas fa-chart-line"></i> Laporan Bulanan</a></li>
+                <li><a href="pengaturan_akun.html" class="menu-item"><i class="fas fa-user-cog"></i> Pengaturan Akun</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Dashboard Keuangan Bulan Ini</h1>
+            </header>
+            
+            <div class="content-section card-grid">
+                <div class="summary-card" style="border-left-color: var(--success-color);">
+                    <i class="fas fa-arrow-up icon" style="color: var(--success-color);"></i>
+                    <div class="text-content">
+                        <h3>Total Pemasukan</h3>
+                        <p class="count">Rp 5.500.000</p>
+                    </div>
+                </div>
+                <div class="summary-card" style="border-left-color: var(--danger-color);">
+                    <i class="fas fa-arrow-down icon" style="color: var(--danger-color);"></i>
+                    <div class="text-content">
+                        <h3>Total Pengeluaran</h3>
+                        <p class="count">Rp 3.100.000</p>
+                    </div>
+                </div>
+                <div class="summary-card" style="border-left-color: var(--primary-color);">
+                    <i class="fas fa-balance-scale icon" style="color: var(--primary-color);"></i>
+                    <div class="text-content">
+                        <h3>Sisa Saldo</h3>
+                        <p class="count">Rp 2.400.000</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Aktivitas Transaksi Terbaru</h2>
+                <div class="info-list">
+                    <div class="info-item" style="background-color: #e6ffee; border-left: 4px solid var(--success-color);">
+                        <i class="fas fa-plus-circle" style="color: var(--success-color);"></i>
+                        <p>Pemasukan Gaji Bulanan sebesar Rp 5.500.000 telah tercatat.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Jurnal Keuangan. Dibuat dengan Java & HTML.</p>
+    </footer>
+</body>
+</html>

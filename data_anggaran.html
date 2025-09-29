@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Anggaran - Jurnal Keuangan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Badge Tambahan untuk Status Anggaran */
+        .badge-warning-light { background-color: #f1c40f; color: #2c3e50; font-weight: 700; } /* Over Budget */
+        .badge-success-light { background-color: #2ecc71; color: white; } /* Aman */
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>Jurnal Keuangan</h2></div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="menu-item"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="data_transaksi.html" class="menu-item"><i class="fas fa-wallet"></i> Data Transaksi</a></li>
+                <li><a href="data_anggaran.html" class="menu-item active"><i class="fas fa-piggy-bank"></i> Data Anggaran</a></li>
+                <li><a href="laporan_bulanan.html" class="menu-item"><i class="fas fa-chart-line"></i> Laporan Bulanan</a></li>
+                <li><a href="pengaturan_akun.html" class="menu-item"><i class="fas fa-user-cog"></i> Pengaturan Akun</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Manajemen Anggaran Bulanan</h1>
+            </header>
+            
+            <div class="content-section">
+                <button class="btn-primary" 
+                    onclick="alert('Memanggil method Java: ManajemenKeuangan.tambahAnggaran()')" 
+                    style="margin-bottom: 20px;">
+                    <i class="fas fa-plus"></i> Tambah Anggaran Baru
+                </button>
+                <h2>Daftar Anggaran yang Ditetapkan (Desember 2025)</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Kategori</th>
+                                <th style="width: 20%;">Batas Anggaran</th>
+                                <th style="width: 20%;" class="text-center">Realisasi (Terpakai)</th>
+                                <th style="width: 15%;">Sisa Dana</th>
+                                <th style="width: 10%;" class="text-center">Status</th>
+                                <th style="width: 15%;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr> 
+                                <td>Makanan & Minuman</td>
+                                <td>Rp 2.000.000</td>
+                                <td class="text-center">Rp 1.200.000</td>
+                                <td>Rp 800.000</td>
+                                <td class="text-center"><span class="badge badge-success-light">Aman</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn-view" onclick="alert('Memanggil Java: getDetailAnggaran(Makanan)')"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-edit" onclick="alert('Memanggil Java: ubahAnggaran(Makanan, ...) - Rename/Edit')"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-delete" onclick="if(confirm('Hapus Anggaran Makanan?')) { alert('Memanggil Java: hapusAnggaran(Makanan)'); }"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Transportasi</td>
+                                <td>Rp 800.000</td>
+                                <td class="text-center">Rp 950.000</td>
+                                <td>(Rp 150.000)</td>
+                                <td class="text-center"><span class="badge badge-warning-light">LEBIH</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn-view" onclick="alert('Memanggil Java: getDetailAnggaran(Transportasi)')"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-edit" onclick="alert('Memanggil Java: ubahAnggaran(Transportasi, ...) - Rename/Edit')"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-delete" onclick="if(confirm('Hapus Anggaran Transportasi?')) { alert('Memanggil Java: hapusAnggaran(Transportasi)'); }"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Jurnal Keuangan. Dibuat dengan Java & HTML.</p>
+    </footer>
+</body>
+</html>

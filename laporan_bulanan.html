@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Bulanan - Jurnal Keuangan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>Jurnal Keuangan</h2></div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="menu-item"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="data_transaksi.html" class="menu-item"><i class="fas fa-wallet"></i> Data Transaksi</a></li>
+                <li><a href="data_anggaran.html" class="menu-item"><i class="fas fa-piggy-bank"></i> Data Anggaran</a></li>
+                <li><a href="laporan_bulanan.html" class="menu-item active"><i class="fas fa-chart-line"></i> Laporan Bulanan</a></li>
+                <li><a href="pengaturan_akun.html" class="menu-item"><i class="fas fa-user-cog"></i> Pengaturan Akun</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Laporan Kinerja Keuangan (November 2025)</h1>
+            </header>
+            
+            <div class="content-section card-grid">
+                <div class="summary-card" style="border-left-color: var(--success-color);">
+                    <i class="fas fa-arrow-up icon" style="color: var(--success-color);"></i>
+                    <div class="text-content">
+                        <h3>Pemasukan Bersih</h3>
+                        <p class="count">Rp 5.500.000</p>
+                    </div>
+                </div>
+                <div class="summary-card" style="border-left-color: var(--danger-color);">
+                    <i class="fas fa-arrow-down icon" style="color: var(--danger-color);"></i>
+                    <div class="text-content">
+                        <h3>Pengeluaran Bersih</h3>
+                        <p class="count">Rp 3.100.000</p>
+                    </div>
+                </div>
+                <div class="summary-card" style="border-left-color: var(--warning-color);">
+                    <i class="fas fa-piggy-bank icon" style="color: var(--warning-color);"></i>
+                    <div class="text-content">
+                        <h3>Persentase Tabungan</h3>
+                        <p class="count">43.6%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Analisis Transaksi Kategori Terbesar</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Kategori</th>
+                                <th style="width: 30%;">Total Pengeluaran</th>
+                                <th style="width: 30%;">Persentase (%)</th>
+                                <th style="width: 10%;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr> 
+                                <td>Kebutuhan Pokok (Sewa/Listrik)</td>
+                                <td>Rp 1.800.000</td>
+                                <td>58%</td>
+                                <td class="action-buttons"><button class="btn-view" onclick="alert('Memanggil Java: getLaporanDetail(Pokok)')"><i class="fas fa-eye"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>Hiburan & Rekreasi</td>
+                                <td>Rp 600.000</td>
+                                <td>19%</td>
+                                <td class="action-buttons"><button class="btn-view" onclick="alert('Memanggil Java: getLaporanDetail(Hiburan)')"><i class="fas fa-eye"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Jurnal Keuangan. Dibuat dengan Java & HTML.</p>
+    </footer>
+</body>
+</html>

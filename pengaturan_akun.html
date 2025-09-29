@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Akun - Jurnal Keuangan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>Jurnal Keuangan</h2></div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="menu-item"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="data_transaksi.html" class="menu-item"><i class="fas fa-wallet"></i> Data Transaksi</a></li>
+                <li><a href="data_anggaran.html" class="menu-item"><i class="fas fa-piggy-bank"></i> Data Anggaran</a></li>
+                <li><a href="laporan_bulanan.html" class="menu-item"><i class="fas fa-chart-line"></i> Laporan Bulanan</a></li>
+                <li><a href="pengaturan_akun.html" class="menu-item active"><i class="fas fa-user-cog"></i> Pengaturan Akun</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Pengaturan Pengguna dan Aplikasi</h1>
+            </header>
+            
+            <div class="content-section">
+                <h2>Profil Pengguna Aktif</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Pengaturan</th>
+                                <th style="width: 40%;">Nilai Saat Ini</th>
+                                <th style="width: 30%;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr> 
+                                <td>Nama Akun</td>
+                                <td>Budi Susanto</td>
+                                <td class="action-buttons">
+                                    <button class="btn-edit" onclick="alert('Memanggil Java: ubahNamaAkun()')"><i class="fas fa-edit"></i> Ubah</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Email / Username</td>
+                                <td>budi.susanto@email.com</td>
+                                <td class="action-buttons">
+                                    <button class="btn-edit" onclick="alert('Memanggil Java: ubahEmail()')"><i class="fas fa-edit"></i> Ubah</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Ganti Password</td>
+                                <td>********</td>
+                                <td class="action-buttons">
+                                    <button class="btn-edit" onclick="alert('Memanggil Java: ubahPassword()')"><i class="fas fa-lock"></i> Ganti</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Hapus Akun Permanen</td>
+                                <td>Status: Aktif</td>
+                                <td class="action-buttons">
+                                    <button class="btn-delete" onclick="if(confirm('Yakin ingin hapus akun?')) { alert('Memanggil Java: hapusAkunPermanen()'); }"><i class="fas fa-trash"></i> Hapus</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Jurnal Keuangan. Dibuat dengan Java & HTML.</p>
+    </footer>
+</body>
+</html>

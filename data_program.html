@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Program Kebugaran - Pusat Kebugaran</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>Pusat Kebugaran</h2></div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="menu-item"><i class="fas fa-home"></i> Beranda</a></li>
+                <li class="dropdown">
+                    <a href="#" class="menu-item dropdown-toggle active">
+                        <i class="fas fa-database"></i> Data Manajemen
+                        <i class="fas fa-chevron-down dropdown-icon fa-chevron-up"></i>
+                    </a>
+                    <ul class="dropdown-menu-list show">
+                        <li><a href="data_latihan.html">Data Latihan (Exercise)</a></li>
+                        <li><a href="data_program.html" class="active">Data Program Kebugaran</a></li>
+                        <li><a href="data_anggota.html">Data Anggota</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" class="menu-item"><i class="fas fa-clipboard-list"></i> Laporan Jadwal</a></li>
+                <li><a href="#" class="menu-item"><i class="fas fa-users-cog"></i> Pengaturan Staf</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Manajemen Program Kebugaran</h1>
+            </header>
+            
+            <div class="content-section">
+                <h2>Daftar Program Tersedia</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 25%;">Nama Program</th>
+                                <th style="width: 20%;">Tujuan Utama</th>
+                                <th style="width: 15%;" class="text-center">Durasi (Minggu)</th>
+                                <th style="width: 25%;">Pelatih Penanggung Jawab</th>
+                                <th style="width: 15%;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="handleRowClick(this, 'program')"> 
+                                <td>Transformasi 8 Minggu</td>
+                                <td>Pembentukan Otot</td>
+                                <td class="text-center">8</td>
+                                <td>Bpk. Taufik Hidayat</td>
+                                <td class="action-buttons"><button class="btn btn-edit"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr onclick="handleRowClick(this, 'program')">
+                                <td>Definisi Tubuh Cepat</td>
+                                <td>Penurunan Lemak</td>
+                                <td class="text-center">4</td>
+                                <td>Ibu Siti Rahma</td>
+                                <td class="action-buttons"><button class="btn btn-edit"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr onclick="handleRowClick(this, 'program')">
+                                <td>Kardio Maraton</td>
+                                <td>Kesehatan Jantung</td>
+                                <td class="text-center">12</td>
+                                <td>Bpk. Joni Iskandar</td>
+                                <td class="action-buttons"><button class="btn btn-edit"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Pusat Kebugaran. Dibuat oleh Kelompok Atlet.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+            dropdownToggle.nextElementSibling.classList.add('show');
+            dropdownToggle.querySelector('.dropdown-icon').classList.add('fa-chevron-up');
+        });
+        
+        function handleRowClick(row, dataType) {
+            if (!event.target.closest('.action-buttons')) {
+                const primaryData = row.querySelector('td:nth-child(1)').textContent;
+                alert('Detail ' + dataType.toUpperCase() + ' ' + primaryData + ' akan ditampilkan di sini!');
+            }
+        }
+    </script>
+</body>
+</html>

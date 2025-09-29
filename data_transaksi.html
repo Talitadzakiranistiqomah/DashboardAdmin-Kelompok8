@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Transaksi - Jurnal Keuangan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========================================================= */
+        /* Gaya Tambahan untuk Modal (Popup) Form Edit               */
+        /* ========================================================= */
+        .modal {
+            display: none; /* Sembunyikan secara default */
+            position: fixed;
+            z-index: 200; /* Lebih tinggi dari konten lain */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto; /* 5% dari atas dan di tengah */
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%; /* Bisa disesuaikan */
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal-content label { display: block; margin-top: 15px; font-weight: 500; }
+        .modal-content input, .modal-content select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .modal-footer { text-align: right; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>Jurnal Keuangan</h2></div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="menu-item"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="data_transaksi.html" class="menu-item active"><i class="fas fa-wallet"></i> Data Transaksi</a></li>
+                <li><a href="data_anggaran.html" class="menu-item"><i class="fas fa-piggy-bank"></i> Data Anggaran</a></li>
+                <li><a href="laporan_bulanan.html" class="menu-item"><i class="fas fa-chart-line"></i> Laporan Bulanan</a></li>
+                <li><a href="pengaturan_akun.html" class="menu-item"><i class="fas fa-user-cog"></i> Pengaturan Akun</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Manajemen Data Transaksi</h1>
+            </header>
+            
+            <div class="content-section">
+                <button class="btn-primary" onclick="tambahTransaksi()" style="margin-bottom: 20px;">
+                    <i class="fas fa-plus"></i> Tambah Transaksi
+                </button>
+                <h2>Daftar Transaksi (Data Disimpan di Browser)</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">ID</th>
+                                <th style="width: 15%;">Tipe</th>
+                                <th style="width: 30%;">Deskripsi</th>
+                                <th style="width: 15%;" class="text-center">Jumlah</th>
+                                <th style="width: 15%;">Tanggal</th>
+                                <th style="width: 15%;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaksi-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Jurnal Keuangan. Dibuat dengan Simulasi JavaScript.</p>
+    </footer>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="tutupModal()">&times;</span>
+            <h2>Ubah Data Transaksi</h2>
+            <form id="editForm">
+                <input type="hidden" id="edit-id">
+
+                <label for="edit-tipe">Tipe Transaksi</label>
+                <select id="edit-tipe" required>
+                    <option value="IN">Pemasukan (IN)</option>
+                    <option value="OUT">Pengeluaran (OUT)</option>
+                </select>
+
+                <label for="edit-deskripsi">Deskripsi (Rename)</label>
+                <input type="text" id="edit-deskripsi" required>
+
+                <label for="edit-jumlah">Jumlah (Rp)</label>
+                <input type="number" id="edit-jumlah" required>
+
+                <label for="edit-tanggal">Tanggal</label>
+                <input type="date" id="edit-tanggal" required>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-primary" onclick="simpanPerubahan()">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Transaksi Awal (Simulasi Database)
+        let transaksiData = [
+            { id: 'T001', tipe: 'IN', deskripsi: 'Gaji Bulanan', jumlah: 5500000, tanggal: '2025-11-25' },
+            { id: 'T002', tipe: 'OUT', deskripsi: 'Cicilan Sewa Rumah', jumlah: 1500000, tanggal: '2025-12-01' },
+            { id: 'T003', tipe: 'OUT', deskripsi: 'Belanja Mingguan', jumlah: 800000, tanggal: '2025-12-03' }
+        ];
+
+        let transaksiCounter = 3; // Untuk ID Transaksi Baru
+
+        // Fungsi untuk mengkonversi angka ke format Rupiah
+        const formatRupiah = (angka) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        };
+
+        // 1. FUNGSI READ (Menampilkan Data ke Tabel)
+        function renderTable() {
+            const tbody = document.getElementById('transaksi-body');
+            tbody.innerHTML = ''; 
+
+            transaksiData.forEach(item => {
+                const isPemasukan = item.tipe === 'IN';
+                const badgeClass = isPemasukan ? 'badge-success' : 'badge-danger';
+                
+                const row = `
+                    <tr>
+                        <td>${item.id}</td>
+                        <td class="text-center"><span class="badge ${badgeClass}">${item.tipe}</span></td>
+                        <td>${item.deskripsi}</td>
+                        <td class="text-center">${formatRupiah(item.jumlah)}</td>
+                        <td>${item.tanggal}</td>
+                        <td class="action-buttons">
+                            <button class="btn-view" onclick="alert('Detail Transaksi: ID ${item.id} - ${item.deskripsi}')"><i class="fas fa-eye"></i></button>
+                            <button class="btn-edit" onclick="tampilkanModal('${item.id}')"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" onclick="hapusTransaksi('${item.id}')"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // 2. FUNGSI DELETE (Hapus)
+        function hapusTransaksi(id) {
+            if (confirm(`Anda yakin ingin menghapus transaksi ID ${id}? Aksi ini tidak bisa dibatalkan.`)) {
+                // Hapus item dari array berdasarkan ID
+                transaksiData = transaksiData.filter(item => item.id !== id);
+                renderTable(); // Muat ulang tabel
+                alert(`Transaksi ID ${id} berhasil dihapus.`);
+            }
+        }
+
+        // 3. FUNGSI UPDATE/RENAME (Edit) - Menampilkan Modal
+        function tampilkanModal(id) {
+            const item = transaksiData.find(t => t.id === id);
+            if (!item) return;
+
+            // Isi form modal dengan data yang ada
+            document.getElementById('edit-id').value = item.id;
+            document.getElementById('edit-tipe').value = item.tipe;
+            document.getElementById('edit-deskripsi').value = item.deskripsi;
+            document.getElementById('edit-jumlah').value = item.jumlah;
+            document.getElementById('edit-tanggal').value = item.tanggal;
+            
+            // Tampilkan modal
+            document.getElementById('editModal').style.display = 'block';
+        }
+
+        function tutupModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        // 4. FUNGSI UPDATE/RENAME (Edit) - Menyimpan Perubahan
+        function simpanPerubahan() {
+            const id = document.getElementById('edit-id').value;
+            const itemIndex = transaksiData.findIndex(t => t.id === id);
+
+            if (itemIndex === -1) {
+                alert('Error: Transaksi tidak ditemukan.');
+                return;
+            }
+
+            // Ambil nilai baru dari form
+            const deskripsiBaru = document.getElementById('edit-deskripsi').value;
+            const jumlahBaru = parseFloat(document.getElementById('edit-jumlah').value);
+            const tipeBaru = document.getElementById('edit-tipe').value;
+            const tanggalBaru = document.getElementById('edit-tanggal').value;
+
+            // Update data di array
+            transaksiData[itemIndex] = {
+                id: id,
+                tipe: tipeBaru,
+                deskripsi: deskripsiBaru, // Ini adalah fungsi RENAME
+                jumlah: jumlahBaru,
+                tanggal: tanggalBaru
+            };
+
+            tutupModal();
+            renderTable(); // Muat ulang tabel dengan data baru
+            alert(`Transaksi ID ${id} berhasil diubah (Rename).`);
+        }
+        
+        // 5. FUNGSI CREATE (Tambah) - Sederhana
+        function tambahTransaksi() {
+            const deskripsi = prompt("Masukkan Deskripsi Transaksi Baru (Rename):");
+            if (deskripsi) {
+                transaksiCounter++;
+                const newId = 'T' + String(transaksiCounter).padStart(3, '0');
+                
+                transaksiData.push({
+                    id: newId,
+                    tipe: 'OUT',
+                    deskripsi: deskripsi,
+                    jumlah: 100000,
+                    tanggal: new Date().toISOString().substring(0, 10)
+                });
+                renderTable();
+                alert(`Transaksi ${newId} (OUT Rp 100.000) berhasil ditambahkan. Silakan Edit untuk mengubah detailnya.`);
+            }
+        }
+
+        // Jalankan fungsi ini saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', renderTable);
+    </script>
+</body>
+</html>
